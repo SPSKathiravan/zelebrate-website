@@ -182,7 +182,7 @@ export default function Zelebrate() {
 
         @media(pointer:fine){
           *{cursor:none !important;}
-          #zm-cursor{position:fixed;pointer-events:none;z-index:99999;width:44px;height:44px;transform:translate(-50%,-50%);transition:transform .12s ease;font-size:32px;line-height:1;user-select:none;display:none;}
+          #zm-cursor{position:fixed;pointer-events:none;z-index:99999;width:44px;height:44px;transform:translate(-50%,-50%);transition:transform .12s ease;user-select:none;display:none;}
           #zm-cursor.zm-clicking{transform:translate(-50%,-50%) scale(.75) rotate(-20deg);}
         }
         @media(pointer:coarse){#zm-cursor{display:none !important;}}
@@ -348,7 +348,7 @@ export default function Zelebrate() {
           .ft-cta-btns{flex-direction:column;align-items:stretch;}
           .ft-cta-btns a{justify-content:center;}
           .ft-bottom-flex{flex-direction:column;align-items:center;text-align:center;gap:20px;}
-          .ft-bottom-logo-wrap{display:flex;justify-content:center;width:100%;}
+          .ft-bottom-logo-wrap{display:flex;justify-content:center !important;width:100%;}
           .br-mobile{display:block;}
           .hero-btns{left:16px;right:16px;bottom:20px;flex-direction:column;}
           .hero-btns a{width:100%;justify-content:center;text-align:center;}
@@ -368,11 +368,15 @@ export default function Zelebrate() {
           .ft-contact-icon{width:40px !important;height:40px !important;border-radius:10px !important;}
           .ft-bottom-logo{height:100px !important;}
           body{padding-bottom:68px;}
+          .ft-bottom-text{text-align:center !important;}
+          .ft-bottom-copyright{text-align:center !important;}
         }
       `}</style>
 
-      {/* Bouquet cursor element */}
-      <div id="zm-cursor" style={{ position:"fixed",pointerEvents:"none",zIndex:99999,width:44,height:44,transform:"translate(-50%,-50%)",fontSize:32,lineHeight:"1",userSelect:"none",display:"none",top:0,left:0 }}>💐</div>
+      {/* Bouquet cursor element — uses /bouquet.png from public folder */}
+      <div id="zm-cursor" style={{ position:"fixed",pointerEvents:"none",zIndex:99999,width:44,height:44,transform:"translate(-50%,-50%)",userSelect:"none",display:"none",top:0,left:0 }}>
+        <img src="/bouquet.png" alt="" style={{ width:44,height:44,objectFit:"contain" }} />
+      </div>
 
       {/* NAVBAR */}
       <nav style={{ position:"fixed",top:0,left:0,right:0,zIndex:500,height:64,padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:navSolid?"rgba(255,255,255,.97)":"transparent",backdropFilter:navSolid?"blur(24px)":"none",borderBottom:navSolid?"1px solid rgba(59,31,140,.08)":"none",transition:"all .4s",animation:"slideDown .7s ease both" }}>
@@ -579,7 +583,7 @@ export default function Zelebrate() {
             </div>
           </div>
 
-          {/* FOOTER BOTTOM — logo centered, no text name */}
+          {/* FOOTER BOTTOM */}
           <div id="ft-bottom" data-v className={`anim-hidden ${v("ft-bottom")?"ft-rise-up":""} ft-bottom-flex`} style={{ paddingTop:20 }}>
             <div className="ft-bottom-logo-wrap" style={{ display:"flex",alignItems:"center",justifyContent:"flex-start" }}>
               <img
@@ -589,12 +593,12 @@ export default function Zelebrate() {
                 style={{ height:80,width:"auto",objectFit:"contain",filter:"brightness(0) invert(1)",opacity:.9 }}
               />
             </div>
-            <div style={{ display:"flex",alignItems:"center",gap:10 }}>
+            <div className="ft-bottom-text" style={{ display:"flex",alignItems:"center",gap:10 }}>
               <span style={{ width:6,height:6,borderRadius:"50%",background:"#C8973A",display:"inline-block",animation:"ping 2.2s ease-in-out infinite" }} />
               <span style={{ fontFamily:"'Cormorant Garamond',serif",fontSize:15,color:"rgba(255,255,255,.28)",fontStyle:"italic" }}>Crafted with love in Udupi</span>
             </div>
-            <div style={{ fontFamily:"'Jost',sans-serif",fontSize:11,color:"rgba(255,255,255,.15)",letterSpacing:.5 }}>
-              &copy; 2025 All Rights Reserved
+            <div className="ft-bottom-copyright" style={{ fontFamily:"'Jost',sans-serif",fontSize:11,color:"rgba(255,255,255,.15)",letterSpacing:.5 }}>
+              &copy; 2026 Zelebrate Moments. All Rights Reserved
             </div>
           </div>
         </div>
