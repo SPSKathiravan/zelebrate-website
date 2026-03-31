@@ -1,0 +1,10 @@
+@keyframes ping {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
