@@ -53,8 +53,6 @@ const contactItems = [
   { label: "Instagram", val: "@zelebratemoments", link: "https://www.instagram.com/zelebratemoments" },
 ];
 
-/* ========== SVG ICON COMPONENTS ========== */
-
 function IconPhone({ size = 18, color = "currentColor" }: { size?: number; color?: string }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -138,6 +136,27 @@ export default function Zelebrate() {
     return () => { document.body.style.overflow = ""; };
   }, [menuOpen]);
 
+  // Bouquet cursor
+  useEffect(() => {
+    const cur = document.getElementById("zm-cursor");
+    if (!cur || window.matchMedia("(pointer: coarse)").matches) return;
+    cur.style.display = "block";
+    const move = (e: MouseEvent) => {
+      cur.style.left = e.clientX + "px";
+      cur.style.top = e.clientY + "px";
+    };
+    const down = () => cur.classList.add("zm-clicking");
+    const up = () => cur.classList.remove("zm-clicking");
+    window.addEventListener("mousemove", move);
+    window.addEventListener("mousedown", down);
+    window.addEventListener("mouseup", up);
+    return () => {
+      window.removeEventListener("mousemove", move);
+      window.removeEventListener("mousedown", down);
+      window.removeEventListener("mouseup", up);
+    };
+  }, []);
+
   const v = (id: string) => visible.has(id);
 
   const gt: React.CSSProperties = {
@@ -160,6 +179,13 @@ export default function Zelebrate() {
         html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent;}
         ::-webkit-scrollbar{width:3px;}
         ::-webkit-scrollbar-thumb{background:linear-gradient(${G.purple},${G.gold});}
+
+        @media(pointer:fine){
+          *{cursor:none !important;}
+          #zm-cursor{position:fixed;pointer-events:none;z-index:99999;width:44px;height:44px;transform:translate(-50%,-50%);transition:transform .12s ease;font-size:32px;line-height:1;user-select:none;display:none;}
+          #zm-cursor.zm-clicking{transform:translate(-50%,-50%) scale(.75) rotate(-20deg);}
+        }
+        @media(pointer:coarse){#zm-cursor{display:none !important;}}
 
         @keyframes shimmer{to{background-position:260% center;}}
         @keyframes floatUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
@@ -321,7 +347,8 @@ export default function Zelebrate() {
           .ft-cta-flex{flex-direction:column;text-align:center;padding:28px 22px !important;}
           .ft-cta-btns{flex-direction:column;align-items:stretch;}
           .ft-cta-btns a{justify-content:center;}
-          .ft-bottom-flex{flex-direction:column;text-align:center;gap:16px;}
+          .ft-bottom-flex{flex-direction:column;align-items:center;text-align:center;gap:20px;}
+          .ft-bottom-logo-wrap{display:flex;justify-content:center;width:100%;}
           .br-mobile{display:block;}
           .hero-btns{left:16px;right:16px;bottom:20px;flex-direction:column;}
           .hero-btns a{width:100%;justify-content:center;text-align:center;}
@@ -339,9 +366,13 @@ export default function Zelebrate() {
           .step-card{padding:26px 18px;}
           .ft-brand-logo{height:65px !important;}
           .ft-contact-icon{width:40px !important;height:40px !important;border-radius:10px !important;}
+          .ft-bottom-logo{height:100px !important;}
           body{padding-bottom:68px;}
         }
       `}</style>
+
+      {/* Bouquet cursor element */}
+      <div id="zm-cursor" style={{ position:"fixed",pointerEvents:"none",zIndex:99999,width:44,height:44,transform:"translate(-50%,-50%)",fontSize:32,lineHeight:"1",userSelect:"none",display:"none",top:0,left:0 }}>💐</div>
 
       {/* NAVBAR */}
       <nav style={{ position:"fixed",top:0,left:0,right:0,zIndex:500,height:64,padding:"0 20px",display:"flex",alignItems:"center",justifyContent:"space-between",background:navSolid?"rgba(255,255,255,.97)":"transparent",backdropFilter:navSolid?"blur(24px)":"none",borderBottom:navSolid?"1px solid rgba(59,31,140,.08)":"none",transition:"all .4s",animation:"slideDown .7s ease both" }}>
@@ -548,16 +579,15 @@ export default function Zelebrate() {
             </div>
           </div>
 
-          {/* FOOTER BOTTOM — BIG & VISIBLE */}
+          {/* FOOTER BOTTOM — logo centered, no text name */}
           <div id="ft-bottom" data-v className={`anim-hidden ${v("ft-bottom")?"ft-rise-up":""} ft-bottom-flex`} style={{ paddingTop:20 }}>
-            <div style={{ display:"flex",alignItems:"center",gap:12 }}>
-              <div style={{ width:50,height:50,borderRadius:14,background:"linear-gradient(135deg,rgba(200,151,58,.15),rgba(200,151,58,.05))",border:"1px solid rgba(200,151,58,.25)",display:"flex",alignItems:"center",justifyContent:"center" }}>
-                <img src="/logo.png" alt="Z" style={{ height:32,width:"auto",objectFit:"contain",filter:"brightness(0) invert(1)",opacity:.8 }} />
-              </div>
-              <div>
-                <div style={{ fontFamily:"'Cormorant Garamond',serif",fontSize:22,fontWeight:700,color:"rgba(255,255,255,.75)",lineHeight:1.2 }}>Zelebrate Moments</div>
-                <div style={{ fontFamily:"'Jost',sans-serif",fontSize:11,color:"rgba(255,255,255,.25)",letterSpacing:1,marginTop:2,fontWeight:400 }}>Udupi, Karnataka, India</div>
-              </div>
+            <div className="ft-bottom-logo-wrap" style={{ display:"flex",alignItems:"center",justifyContent:"flex-start" }}>
+              <img
+                src="/logo.png"
+                alt="Zelebrate Moments"
+                className="ft-bottom-logo"
+                style={{ height:80,width:"auto",objectFit:"contain",filter:"brightness(0) invert(1)",opacity:.9 }}
+              />
             </div>
             <div style={{ display:"flex",alignItems:"center",gap:10 }}>
               <span style={{ width:6,height:6,borderRadius:"50%",background:"#C8973A",display:"inline-block",animation:"ping 2.2s ease-in-out infinite" }} />
@@ -572,7 +602,7 @@ export default function Zelebrate() {
         <div style={{ height:3,background:"linear-gradient(90deg,transparent,#C8973A 30%,#F5D98A 50%,#C8973A 70%,transparent)",position:"relative",zIndex:2 }} />
       </footer>
 
-      {/* Mobile sticky bar — with real icons */}
+      {/* Mobile sticky bar */}
       <div className="mobile-sticky" style={{ position:"fixed",bottom:0,left:0,right:0,zIndex:400,padding:"10px 12px",gap:8,background:"rgba(255,255,255,.97)",backdropFilter:"blur(20px)",borderTop:"1px solid rgba(59,31,140,.1)",boxShadow:"0 -4px 24px rgba(0,0,0,.08)" }}>
         <a href="tel:+916366417621" style={{ flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"13px 8px",borderRadius:10,background:`linear-gradient(135deg,${G.purple},${G.purple2})`,color:"white",fontFamily:"'Jost',sans-serif",fontSize:10,fontWeight:600,letterSpacing:1,textTransform:"uppercase",textDecoration:"none",boxShadow:"0 4px 16px rgba(59,31,140,.3)" }}><IconPhone size={16} color="white" />Call</a>
         <a href="https://wa.me/916366417621" target="_blank" rel="noreferrer" style={{ flex:1,display:"flex",alignItems:"center",justifyContent:"center",gap:7,padding:"13px 8px",borderRadius:10,background:"linear-gradient(135deg,#25D366,#128C7E)",color:"white",fontFamily:"'Jost',sans-serif",fontSize:10,fontWeight:600,letterSpacing:1,textTransform:"uppercase",textDecoration:"none",boxShadow:"0 4px 16px rgba(37,211,102,.3)" }}><IconWhatsApp size={16} color="white" />WhatsApp</a>
